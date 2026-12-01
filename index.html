@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth envelope-locked">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -57,6 +57,12 @@
         /* Envelope Opening Animation */
         #envelope-overlay {
             transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.15s ease;
+            touch-action: none; /* swipes on the envelope must not scroll the page behind it */
+        }
+        /* The page behind the envelope stays put until the seal is opened */
+        html.envelope-locked,
+        html.envelope-locked body {
+            overflow: hidden;
         }
         #envelope-overlay.opened {
             opacity: 0;
@@ -140,6 +146,13 @@
         }
         .rsvp-step-in {
             animation: rsvpStepIn 0.5s ease-out;
+        }
+        /* An open slot with no name typed yet: show "Open Slot" instead of Attending / Can't Make It */
+        #rsvp-party-list .slot-empty [data-status] {
+            display: none;
+        }
+        #rsvp-party-list .slot-empty [data-slot-hint] {
+            display: block;
         }
     </style>
 </head>
@@ -448,9 +461,8 @@
                 </div>
             </div>
 
-            <!-- Side-by-Side Luxury Venue Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- THE CEREMONY -->
+            <!-- Combined Ceremony & Reception Card -->
+            <div class="max-w-xl mx-auto">
                 <div class="reveal rounded-3xl bg-midnightDeep/80 border border-dusty/50 p-8 sm:p-10 text-center shadow-2xl flex flex-col justify-between">
                     <div>
                         <div class="w-14 h-14 rounded-full bg-dusty/20 border border-champagne/50 flex items-center justify-center mx-auto mb-5 text-champagne">
@@ -459,42 +471,12 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m-1.5-1.5h3M6 21V11l6-5 6 5v10M9 21v-5a3 3 0 016 0v5"/>
                             </svg>
                         </div>
-                        <p class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold">THE CEREMONY</p>
+                        <p class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold">THE CEREMONY &amp; RECEPTION</p>
                         <h3 class="font-serif text-3xl text-ivory mt-2">North Stellar Hotel and Events Place</h3>
                         <p class="text-sm text-mist mt-2">City of Batac, Ilocos Norte</p>
                         <div class="my-5 py-3 px-5 rounded-xl bg-midnight/85 border border-dusty/35 inline-block">
-                            <p class="font-serif text-2xl text-ivory">3:00 PM</p>
+                            <p class="font-serif text-2xl text-ivory">2:30 PM</p>
                             <p class="text-[11px] text-mist uppercase tracking-widest mt-0.5">Friday, February 12, 2027</p>
-                        </div>
-                    </div>
-
-                    <div class="mt-4">
-                        <a href="https://maps.app.goo.gl/763Dr2cC1UpAhdgs8?g_st=afm" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-full bg-dusty hover:bg-champagne hover:text-midnight text-ivory text-xs uppercase tracking-[0.2em] font-medium transition-all">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                            <span>View Google Maps</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- THE RECEPTION -->
-                <div class="reveal rounded-3xl bg-midnightDeep/80 border border-dusty/50 p-8 sm:p-10 text-center shadow-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-full bg-dusty/20 border border-champagne/50 flex items-center justify-center mx-auto mb-5 text-champagne">
-                            <!-- Minimalist Champagne Glasses Icon -->
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-5v5m-5-9a5 5 0 0010 0V4H7v8zm10-6h2a2 2 0 012 2v1a3 3 0 01-3 3h-1M7 6H5a2 2 0 00-2 2v1a3 3 0 003 3h1"/>
-                            </svg>
-                        </div>
-                        <p class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold">THE RECEPTION</p>
-                        <h3 class="font-serif text-3xl text-ivory mt-2">North Stellar Hotel and Events Place</h3>
-                        <p class="text-sm text-mist mt-2">City of Batac, Ilocos Norte</p>
-                        <div class="my-5 py-3 px-5 rounded-xl bg-midnight/85 border border-dusty/35 inline-block">
-                            <p class="font-serif text-2xl text-ivory">5:00 PM</p>
-                            <p class="text-[11px] text-mist uppercase tracking-widest mt-0.5">Cocktails &amp; Reception</p>
                         </div>
                     </div>
 
@@ -532,7 +514,7 @@
 
             <div class="space-y-12 bg-white/90 backdrop-blur-sm rounded-3xl border border-dusty/25 p-6 sm:p-12 shadow-xl reveal">
                 <!-- Parents of the Groom & Bride -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pb-8 border-b border-dusty/20">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
                     <div>
                         <h3 class="text-xs uppercase tracking-[0.25em] text-dusty font-semibold mb-3">Parents of the Groom</h3>
                         <p class="font-serif text-xl sm:text-2xl text-midnight">Ferdinand Corpuz</p>
@@ -546,7 +528,7 @@
                 </div>
 
                 <!-- Principal Sponsors (Ninongs & Ninangs) -->
-                <div class="pb-8 border-b border-dusty/20">
+                <div>
                     <h3 class="text-xs uppercase tracking-[0.25em] text-dusty font-semibold mb-1">Principal Sponsors</h3>
                     <p class="font-script text-3xl text-champagne mb-6">Ninongs &amp; Ninangs</p>
 
@@ -570,11 +552,10 @@
                     </div>
 
                     <!-- Individual Principal Sponsors Two-Column Grid -->
-                    <div class="pt-6 border-t border-dusty/15 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-midnight font-serif text-lg sm:text-xl">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-midnight font-serif text-lg sm:text-xl">
                         <p>Cristina Agorilla</p>
                         <p>Emelyn Agregado</p>
                         <p>Buenaflora Asiao</p>
-                        <p>Perlita Baula</p>
                         <p>Nobleza Bayan</p>
                         <p>Teresita Daduya</p>
                         <p>Evelyn Fabunan</p>
@@ -588,12 +569,12 @@
                         <p>Luzviminda Truong</p>
                         <p>Amparo Tumbaga</p>
                         <p>Laida Villa</p>
-                        <p>Miladel Yapo</p>
+                        <p class="sm:col-span-2">Miladel Yapo</p>
                     </div>
                 </div>
 
                 <!-- Best Man & Maid of Honor -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pb-8 border-b border-dusty/20">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
                     <div>
                         <h3 class="text-xs uppercase tracking-[0.25em] text-dusty font-semibold mb-2">Best Man</h3>
                         <p class="font-serif text-xl sm:text-2xl text-midnight">Arvin Bareng</p>
@@ -605,7 +586,7 @@
                 </div>
 
                 <!-- Groomsmen & Bridesmaids -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pb-8 border-b border-dusty/20">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
                     <div>
                         <h3 class="text-xs uppercase tracking-[0.25em] text-dusty font-semibold mb-3">Groomsmen</h3>
                         <div class="font-serif text-xl text-midnight space-y-1.5">
@@ -623,7 +604,7 @@
                 </div>
 
                 <!-- Secondary Sponsors (Candle, Veil, Cord) -->
-                <div class="pb-8 border-b border-dusty/20">
+                <div>
                     <h3 class="text-xs uppercase tracking-[0.25em] text-dusty font-semibold mb-6">Secondary Sponsors</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                         <div class="p-4 rounded-2xl bg-ivory/70 border border-dusty/15">
@@ -693,45 +674,84 @@
                         <p class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold text-center">Dress Code</p>
                         <h3 class="font-serif text-3xl text-center text-ivory mt-1">Formal Attire</h3>
                         <p class="text-sm text-mist text-center mt-3 leading-relaxed">
-                            We would love to see you in shades of <strong class="text-ivory">Midnight Blue, Dusty Blue, Old Rose, or Beige</strong>. Tap or hover a swatch below to inspect shade styling tips:
+                            Each group has its own colors. Tap or hover a swatch below to inspect shade styling tips:
                         </p>
 
-                        <!-- Interactive Color Swatches -->
-                        <div class="my-7 text-center">
-                            <div class="flex items-center justify-center gap-4 sm:gap-5" id="swatch-container">
-                                <button type="button"
-                                        data-color-name="Midnight Blue (#101E36)"
-                                        data-color-tip="Classic evening navy — ideal for tailored suits, tuxedos, or sleek floor-length gowns."
-                                        class="swatch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#101E36] border-2 border-champagne ring-2 ring-champagne/50 scale-110 shadow-lg transition-transform cursor-pointer"
-                                        aria-label="Midnight Blue"></button>
-                                <button type="button"
-                                        data-color-name="Dusty Blue (#6E8CA8)"
-                                        data-color-tip="Soft romantic slate-blue — effortless for flowing chiffon gowns, midi dresses, or ties."
-                                        class="swatch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#6E8CA8] border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
-                                        aria-label="Dusty Blue"></button>
-                                <button type="button"
-                                        data-color-name="Old Rose (#C08081)"
-                                        data-color-tip="Warm muted rose — flattering in satin, tulle, or modern Filipiniana silhouettes."
-                                        class="swatch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#C08081] border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
-                                        aria-label="Old Rose"></button>
-                                <button type="button"
-                                        data-color-name="Beige (#D8C8B8)"
-                                        data-color-tip="Warm champagne-sand — refined for Barong Tagalog accents or soft neutral ensembles."
-                                        class="swatch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#D8C8B8] border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
-                                        aria-label="Beige"></button>
+                        <!-- Interactive Color Swatches: one row per group -->
+                        <div class="my-7 text-center space-y-4" id="swatch-container">
+                            <!-- Ninongs & Ninangs: Beige, Champagne, Rose Gold only -->
+                            <div class="rounded-2xl bg-midnight/70 border border-champagne/60 px-3 py-5 sm:p-5">
+                                <p class="font-serif text-2xl text-ivory">Ninongs &amp; Ninangs</p>
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-champagne mt-1 mb-4">Beige · Champagne · Rose Gold</p>
+                                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                                    <button type="button"
+                                            data-color-name="Beige (#EDE8D0)"
+                                            data-color-tip="Soft, warm neutral — graceful for Filipiniana, Barong Tagalog accents, or flowing gowns."
+                                            class="swatch-btn w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#EDE8D0] border-2 border-white/75 ring-2 ring-champagne/50 scale-110 shadow-lg transition-transform hover:scale-110 cursor-pointer"
+                                            aria-label="Beige"></button>
+                                    <button type="button"
+                                            data-color-name="Champagne (#F7E6CA)"
+                                            data-color-tip="Light golden cream — luminous in satin, silk, or beaded formalwear."
+                                            class="swatch-btn w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#F7E6CA] border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
+                                            aria-label="Champagne"></button>
+                                    <button type="button"
+                                            data-color-name="Rose Gold (Pantone 20-0094 TPM)"
+                                            data-color-tip="Metallic blush-copper — striking in satin, sequins, or as a tie and pocket square."
+                                            class="swatch-btn w-9 h-9 sm:w-12 sm:h-12 rounded-full border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
+                                            style="background: linear-gradient(135deg, #F2D4C8 0%, #C9998A 45%, #A87567 70%, #E6BFB2 100%);"
+                                            aria-label="Rose Gold"></button>
+                                </div>
                             </div>
-                            <p id="selected-swatch-label" class="text-xs uppercase tracking-[0.2em] text-champagne mt-4 font-semibold">
-                                Midnight Blue (#101E36)
+
+                            <!-- Guests: any shade of blue or grey -->
+                            <div class="rounded-2xl bg-midnight/70 border border-dusty/40 px-3 py-5 sm:p-5">
+                                <p class="font-serif text-2xl text-ivory">Guests</p>
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-mist mt-1 mb-4">Any shade of blue or grey</p>
+                                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                                    <button type="button"
+                                            data-color-name="Midnight Blue (#101E36)"
+                                            data-color-tip="Classic evening navy — ideal for tailored suits, tuxedos, or sleek floor-length gowns."
+                                            class="swatch-btn w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#101E36] border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
+                                            aria-label="Midnight Blue"></button>
+                                    <button type="button"
+                                            data-color-name="Navy Blue (#1F3A5F)"
+                                            data-color-tip="Deep, timeless blue — sharp for suits, dark trousers, or structured dresses."
+                                            class="swatch-btn w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#1F3A5F] border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
+                                            aria-label="Navy Blue"></button>
+                                    <button type="button"
+                                            data-color-name="Dusty Blue (#6E8CA8)"
+                                            data-color-tip="Soft romantic slate-blue — effortless for flowing chiffon gowns, midi dresses, or ties."
+                                            class="swatch-btn w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#6E8CA8] border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
+                                            aria-label="Dusty Blue"></button>
+                                    <button type="button"
+                                            data-color-name="Powder Blue (#A9C4DE)"
+                                            data-color-tip="Light, airy blue — lovely for chiffon dresses, long-sleeve polos, or pastel ties."
+                                            class="swatch-btn w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#A9C4DE] border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
+                                            aria-label="Powder Blue"></button>
+                                    <button type="button"
+                                            data-color-name="Slate Grey (#5E6B78)"
+                                            data-color-tip="Cool, muted grey — refined for suits, vests, or understated gowns."
+                                            class="swatch-btn w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#5E6B78] border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
+                                            aria-label="Slate Grey"></button>
+                                    <button type="button"
+                                            data-color-name="Silver Grey (#B8BEC6)"
+                                            data-color-tip="Soft silver-grey — elegant in satin, sequins, or light suiting."
+                                            class="swatch-btn w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#B8BEC6] border-2 border-white/75 shadow-lg transition-transform hover:scale-110 cursor-pointer"
+                                            aria-label="Silver Grey"></button>
+                                </div>
+                            </div>
+                            <p id="selected-swatch-label" class="text-xs uppercase tracking-[0.2em] text-champagne pt-2 font-semibold">
+                                Beige (#EDE8D0)
                             </p>
                             <p id="selected-swatch-tip" class="text-xs text-mist mt-1.5 max-w-sm mx-auto min-h-[2.25rem]">
-                                Classic evening navy — ideal for tailored suits, tuxedos, or sleek floor-length gowns.
+                                Soft, warm neutral — graceful for Filipiniana, Barong Tagalog accents, or flowing gowns.
                             </p>
                         </div>
                     </div>
 
                     <div class="space-y-3 text-sm text-ivory/90 border-t border-dusty/25 pt-5">
-                        <p><strong class="text-champagne uppercase text-xs tracking-wider mr-2">Gentlemen:</strong> Suit &amp; tie or Barong Tagalog with dark trousers</p>
-                        <p><strong class="text-champagne uppercase text-xs tracking-wider mr-2">Ladies:</strong> Long gown, midi dress, or formal Filipiniana</p>
+                        <p><strong class="text-champagne uppercase text-xs tracking-wider mr-2">Gentlemen:</strong> Suit &amp; tie, Barong Tagalog with dark trousers, or any formal attire</p>
+                        <p><strong class="text-champagne uppercase text-xs tracking-wider mr-2">Ladies:</strong> Long gown, midi dress, formal Filipiniana, or any formal attire</p>
                         <p class="text-xs text-mist italic pt-1">* We politely reserve white and ivory exclusively for the bride.</p>
                     </div>
                 </div>
@@ -817,28 +837,57 @@
                         <p class="text-sm text-midnight/75 mt-1 leading-relaxed">We would be honored to have you celebrate with us.</p>
                     </div>
 
-                    <!-- Guest Name (from link, read-only) -->
-                    <div>
+                    <!-- Shown while the invitation code is looked up in the guest list -->
+                    <div id="rsvp-loading" class="hidden flex items-center justify-center gap-3 py-6 text-sm text-steel">
+                        <span class="w-4 h-4 rounded-full border-2 border-dusty/30 border-t-dusty animate-spin" aria-hidden="true"></span>
+                        Finding your invitation…
+                    </div>
+
+                    <!-- Code missing from the guest list (or the lookup failed): they can still respond -->
+                    <p id="rsvp-lookup-note" class="hidden mb-4 px-4 py-3 rounded-xl bg-dusty/10 border border-dusty/30 text-xs text-midnight/80 leading-relaxed">
+                        We couldn't find your invitation, but you can still respond. Please type your name below.
+                    </p>
+
+                    <!-- Single Guest: Name (pre-filled from the guest list, editable) -->
+                    <div id="rsvp-single-guest">
                         <label for="rsvp-guest-name" class="block text-xs uppercase tracking-widest text-midnight font-semibold mb-2">
                             Guest Name
                         </label>
                         <div class="relative">
-                            <input type="text" id="rsvp-guest-name" readonly aria-readonly="true" tabindex="-1"
-                                   class="w-full px-4 py-3 pr-11 rounded-xl border border-dusty/35 bg-white/70 text-midnight text-sm font-semibold cursor-default focus:outline-none">
+                            <input type="text" id="rsvp-guest-name" maxlength="80" autocomplete="name" placeholder="Type your full name"
+                                   class="w-full px-4 py-3 pr-11 rounded-xl border border-dusty/35 bg-white/70 text-midnight text-sm font-semibold placeholder:font-normal placeholder:text-steel/60 focus:outline-none focus:border-dusty focus:ring-2 focus:ring-dusty/20">
                             <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-dusty pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M4 20h4L18.768 9.232a2.5 2.5 0 00-3.536-3.536L4 16.464V20z"/>
                             </svg>
                         </div>
+                        <p id="rsvp-single-hint" class="text-xs text-steel mt-2">Tap your name to correct its spelling.</p>
                     </div>
+
+                    <!-- Family / Group: tick who can attend (names from the guest list, editable; plus any open slots) -->
+                    <fieldset id="rsvp-party" class="hidden min-w-0 disabled:opacity-60">
+                        <legend class="block text-xs uppercase tracking-widest text-midnight font-semibold mb-1">Who Can Attend?</legend>
+                        <p id="rsvp-party-hint" class="text-xs text-steel mb-3">Uncheck anyone who can't make it. Tap a name to correct its spelling.</p>
+                        <div id="rsvp-party-list" class="space-y-2"></div>
+                    </fieldset>
+                    <template id="rsvp-party-item">
+                        <label class="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 px-4 py-3 rounded-xl border border-dusty/35 bg-white/70 cursor-pointer hover:border-dusty transition-colors">
+                            <input type="checkbox" checked class="peer row-span-2 w-4 h-4 accent-midnight cursor-pointer disabled:cursor-default">
+                            <input type="text" data-name maxlength="80" autocomplete="off" aria-label="Guest name"
+                                   class="w-full min-w-0 px-2 py-1 rounded-md border border-dashed border-dusty/40 bg-transparent text-sm font-semibold text-midnight/40 peer-checked:text-midnight placeholder:font-normal placeholder:text-steel/60 hover:border-dusty focus:outline-none focus:border-solid focus:border-dusty focus:bg-white transition-colors cursor-text disabled:border-transparent disabled:cursor-default">
+                            <span data-status class="hidden peer-checked:block col-start-2 px-2 text-[10px] uppercase tracking-widest text-dusty font-semibold">Attending</span>
+                            <span data-status class="peer-checked:hidden col-start-2 px-2 text-[10px] uppercase tracking-widest text-steel/70">Can't Make It</span>
+                            <span data-slot-hint class="hidden col-start-2 px-2 text-[10px] uppercase tracking-widest text-steel/70">Open Slot · Optional</span>
+                        </label>
+                    </template>
 
                     <!-- Two Choices -->
                     <div id="rsvp-choice-actions" class="mt-7 space-y-3">
                         <button type="button" id="rsvp-accept-btn"
-                                class="w-full py-4 rounded-full bg-midnight hover:bg-dusty text-ivory text-xs uppercase tracking-[0.25em] font-semibold shadow-lg transition-all cursor-pointer">
+                                class="w-full py-4 rounded-full bg-midnight hover:bg-dusty text-ivory text-xs uppercase tracking-[0.25em] font-semibold shadow-lg transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-midnight">
                             Gracefully Accept
                         </button>
                         <button type="button" id="rsvp-decline-btn"
-                                class="w-full py-4 rounded-full border border-dusty/45 bg-white/60 hover:bg-dusty/10 hover:border-dusty text-midnight text-xs uppercase tracking-[0.25em] font-semibold transition-all cursor-pointer">
+                                class="w-full py-4 rounded-full border border-dusty/45 bg-white/60 hover:bg-dusty/10 hover:border-dusty text-midnight text-xs uppercase tracking-[0.25em] font-semibold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white/60 disabled:hover:border-dusty/45">
                             Respectfully Decline
                         </button>
                     </div>
@@ -866,6 +915,7 @@
                     <p id="rsvp-thanks-eyebrow" class="text-xs uppercase tracking-[0.3em] text-dusty font-semibold mb-2"></p>
                     <h2 id="rsvp-thanks-title" class="font-serif text-3xl sm:text-4xl text-midnight leading-tight break-words"></h2>
                     <p id="rsvp-thanks-message" class="text-sm text-midnight/80 mt-4 leading-relaxed"></p>
+                    <p id="rsvp-thanks-party" class="hidden text-xs text-steel mt-3 leading-relaxed"></p>
                     <p class="mt-5 text-[11px] uppercase tracking-widest text-steel">With love,</p>
                     <p class="font-script text-3xl sm:text-4xl text-dusty mt-1">Jeremiah &amp; Regine Bernadette</p>
 
@@ -1049,6 +1099,13 @@
             [document.getElementById('open-invitation-btn'), document.getElementById('open-text-btn')].forEach(btn => {
                 if (btn) {
                     btn.addEventListener('click', () => {
+                        // Always start at the top, even if the browser restored an old scroll position
+                        const root = document.documentElement;
+                        root.classList.remove('scroll-smooth'); // jump instantly, no visible scroll
+                        root.scrollTop = 0;
+                        document.body.scrollTop = 0;
+                        requestAnimationFrame(() => root.classList.add('scroll-smooth'));
+                        root.classList.remove('envelope-locked');
                         envelopeOverlay.classList.add('opened');
                         startWeddingMusic();
                         // Pop up the RSVP 1 second after the seal is opened
@@ -1073,9 +1130,9 @@
             });
 
             /* ---------------------------------------------------------------
-               4. REAL-TIME COUNTDOWN TO FEBRUARY 12, 2027 15:00:00 (PHT)
+               4. REAL-TIME COUNTDOWN TO FEBRUARY 12, 2027 14:30:00 (PHT)
                --------------------------------------------------------------- */
-            const weddingDate = new Date('February 12, 2027 15:00:00').getTime();
+            const weddingDate = new Date('February 12, 2027 14:30:00').getTime();
 
             function updateCountdown() {
                 const now = new Date().getTime();
@@ -1111,10 +1168,10 @@
                     'VERSION:2.0',
                     'PRODID:-//Jeremiah and Regine Bernadette Wedding//EN',
                     'BEGIN:VEVENT',
-                    'DTSTART:20270212T070000Z',
+                    'DTSTART:20270212T063000Z',
                     'DTEND:20270212T140000Z',
                     'SUMMARY:Wedding of Jeremiah Corpuz & Regine Bernadette Alibuyog (#foreveRBewithJEME)',
-                    'DESCRIPTION:Ceremony at 3:00 PM followed by Cocktails & Reception at 5:00 PM at North Stellar Hotel and Events Place, City of Batac, Ilocos Norte.',
+                    'DESCRIPTION:Ceremony & Reception at 2:30 PM at North Stellar Hotel and Events Place, City of Batac, Ilocos Norte.',
                     'LOCATION:North Stellar Hotel and Events Place, City of Batac, Ilocos Norte',
                     'END:VEVENT',
                     'END:VCALENDAR'
@@ -1150,11 +1207,15 @@
             });
 
             /* ---------------------------------------------------------------
-               7. RSVP MODAL: NAME FROM ?name=, ACCEPT / DECLINE, GIFT QR
-               Each response is sent to a Google Sheet (Apps Script web app).
+               7. RSVP MODAL: NAMES FROM THE GUEST LIST (?code=), ACCEPT / DECLINE, GIFT QR
+               Names are read from the guest-list sheet; each response is sent to the RSVP sheet.
+               Both sheets are reached through their own Apps Script web apps.
                --------------------------------------------------------------- */
-            // Paste your Apps Script web app URL (ends in /exec). Leave empty to save nothing.
+            // RSVP sheet web app URL (ends in /exec). Leave empty to save nothing.
             const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwRD6bkZXgbrxGnTAkk5DJi5TfU-iFMwBYCPJzLVAhURJtWGTxCMAXrPB7q-RDqc-La/exec';
+            // Guest-list sheet web app URL (ends in /exec), running apps-script/guest-list.gs.
+            // Leave empty and every guest gets a blank name field.
+            const GUEST_LIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzc0W-p1oYbwoSiw_HL-uGClcwMs_54guemttwCK0WJa-vMcpc2ofA3O28mtVerLXWkUg/exec';
 
             const rsvpModal = document.getElementById('rsvp-modal');
             const rsvpPanel = document.getElementById('rsvp-modal-panel');
@@ -1169,11 +1230,168 @@
             const giftPanels = rsvpModal.querySelectorAll('[data-gift-panel]');
             let rsvpReturnFocus = null;
 
-            // Guest name comes only from the invitation link and cannot be edited
-            const guestName = (new URLSearchParams(window.location.search).get('name') || '')
-                .replace(/\s+/g, ' ').trim().slice(0, 80);
-            document.getElementById('rsvp-guest-name').value = guestName || 'Honored Guest';
-            document.getElementById('rsvp-greeting').textContent = `Dear ${guestName || 'Honored Guest'},`;
+            // Each invitation link carries a short code: https://…/?code=k7x2
+            // The guest list returns { found, names: [...], openSlots: n } for that code:
+            //   one entry in total (a name, or 1 open slot) -> a single name field
+            //   more than one                               -> a group list with a checkbox per person
+            // Open slots are blank fields the guest may fill in. Every name stays editable, and the
+            // names as typed are what get saved to the RSVP sheet.
+            const MAX_PARTY = 12; // keep groups to a sensible size
+            const linkParams = new URLSearchParams(window.location.search);
+            const inviteCode = (linkParams.get('code') || '').trim().slice(0, 40);
+            const cleanName = s => String(s).replace(/\s+/g, ' ').trim().slice(0, 80);
+            let inviteReady = false;  // false while the code is being looked up
+            let isFamily = false;
+            let guestName = '';       // single guest: the name from the guest list ('' if none)
+            let partyMembers = [];    // group: { check, input, original, isSlot } per row
+
+            // Last name(s) every member shares, e.g. "Dela Cruz"; '' if none
+            function sharedSurname(names) {
+                const words = names.map(n => n.split(' '));
+                const shortest = Math.min(...words.map(w => w.length));
+                const shared = [];
+                for (let i = 1; i < shortest; i++) {
+                    const word = words[0][words[0].length - i];
+                    if (!words.every(w => w[w.length - i].toLowerCase() === word.toLowerCase())) break;
+                    shared.unshift(word);
+                }
+                return shared.join(' ');
+            }
+
+            const partyFieldset = document.getElementById('rsvp-party');
+            const partyList = document.getElementById('rsvp-party-list');
+            const partyItemTemplate = document.getElementById('rsvp-party-item');
+            const singleGuest = document.getElementById('rsvp-single-guest');
+            const singleNameInput = document.getElementById('rsvp-guest-name');
+            const acceptBtn = document.getElementById('rsvp-accept-btn');
+            const declineBtn = document.getElementById('rsvp-decline-btn');
+            const partyChecks = () => partyMembers.map(m => m.check);
+            const joinNames = list => list.length > 1 ? `${list.slice(0, -1).join(', ')} & ${list[list.length - 1]}` : list.join('');
+            let checksBeforeDecline = null;
+
+            // Invited names as currently typed; a cleared field falls back to the guest-list name
+            function invitedNames() {
+                return isFamily
+                    ? partyMembers.filter(m => !m.isSlot).map(m => cleanName(m.input.value) || m.original)
+                    : [cleanName(singleNameInput.value) || guestName]; // '' when there was no name
+            }
+
+            // How we address them: "Juan Dela Cruz", "Dela Cruz Family" or "Juan Dela Cruz & Family"
+            function currentPartyLabel() {
+                const names = invitedNames();
+                if (!isFamily || names.length <= 1) return names[0] || '';
+                const familyName = sharedSurname(names);
+                return familyName ? `${familyName} Family` : `${names[0]} & Family`;
+            }
+
+            function updateGreeting() {
+                const label = currentPartyLabel();
+                document.getElementById('rsvp-greeting').textContent = !inviteReady ? 'Welcome!'
+                    : isFamily ? `Welcome, ${label || 'Honored Guests'}!`
+                    : `Dear ${label || 'Honored Guest'},`;
+            }
+
+            // Keep the greeting in step with edits; tidy the name (or restore it if cleared) when done
+            function watchNameInput(input, originalName) {
+                input.addEventListener('input', updateGreeting);
+                input.addEventListener('change', () => {
+                    input.value = cleanName(input.value) || originalName;
+                    updateGreeting();
+                });
+            }
+
+            // Accept needs at least one person ticked; both buttons wait for the guest list
+            function syncChoiceButtons() {
+                declineBtn.disabled = !inviteReady;
+                acceptBtn.disabled = !inviteReady || (isFamily && !partyChecks().some(c => c.checked));
+            }
+            partyList.addEventListener('change', syncChoiceButtons);
+
+            // An open slot only counts once a name is typed in it (it is then ticked as attending)
+            function syncSlot(member) {
+                const filled = cleanName(member.input.value) !== '';
+                const wasFilled = !member.row.classList.contains('slot-empty');
+                member.row.classList.toggle('slot-empty', !filled);
+                member.check.disabled = !filled;
+                if (filled !== wasFilled) member.check.checked = filled;
+                syncChoiceButtons();
+            }
+
+            function addPartyRow(name, isSlot) {
+                const row = partyItemTemplate.content.firstElementChild.cloneNode(true);
+                const member = { row, check: row.querySelector('input[type="checkbox"]'), input: row.querySelector('[data-name]'), original: name, isSlot };
+                member.input.value = name;
+                watchNameInput(member.input, name);
+                if (isSlot) {
+                    member.input.placeholder = "Add a guest's name";
+                    member.input.setAttribute('aria-label', 'Additional guest name');
+                    row.classList.add('slot-empty');
+                    member.check.checked = false;
+                    member.check.disabled = true;
+                    member.input.addEventListener('input', () => syncSlot(member));
+                    member.input.addEventListener('change', () => syncSlot(member));
+                }
+                partyMembers.push(member);
+                partyList.appendChild(row);
+            }
+
+            // Everyone invited starts as attending; open slots only if a name is in them
+            function resetPartyChecks() {
+                partyMembers.forEach(m => { m.check.checked = !m.isSlot || cleanName(m.input.value) !== ''; });
+            }
+
+            // Build the form from the guest-list entry (null = no code, not found, or lookup failed)
+            function renderInvite(invite) {
+                const names = [];
+                (invite && Array.isArray(invite.names) ? invite.names : []).map(cleanName).forEach(n => {
+                    if (n && !names.some(p => p.toLowerCase() === n.toLowerCase())) names.push(n);
+                });
+                names.splice(MAX_PARTY);
+                const openSlots = Math.max(0, Math.min(Math.floor(Number(invite && invite.openSlots)) || 0, MAX_PARTY - names.length));
+                isFamily = names.length + openSlots > 1;
+
+                if (isFamily) {
+                    names.forEach(name => addPartyRow(name, false));
+                    for (let i = 0; i < openSlots; i++) addPartyRow('', true);
+                    document.getElementById('rsvp-party-hint').textContent = !openSlots
+                        ? "Uncheck anyone who can't make it. Tap a name to correct its spelling."
+                        : !names.length
+                        ? 'Type the name of each guest who will attend.'
+                        : "Uncheck anyone who can't make it, and type the names of any additional guests in the open slots.";
+                } else {
+                    guestName = names[0] || '';
+                    singleNameInput.value = guestName;
+                    watchNameInput(singleNameInput, guestName);
+                    document.getElementById('rsvp-single-hint').classList.toggle('hidden', !guestName);
+                }
+                document.getElementById('rsvp-lookup-note').classList.toggle('hidden', !(inviteCode && !invite));
+                document.getElementById('rsvp-loading').classList.add('hidden');
+                singleGuest.classList.toggle('hidden', isFamily);
+                partyFieldset.classList.toggle('hidden', !isFamily);
+
+                inviteReady = true;
+                resetPartyChecks();
+                syncChoiceButtons();
+                updateGreeting();
+            }
+
+            // Look the code up as soon as the page loads (the envelope buys a little time)
+            function lookupInvite() {
+                if (!inviteCode || !GUEST_LIST_ENDPOINT) return Promise.resolve(null);
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 15000);
+                return fetch(`${GUEST_LIST_ENDPOINT}?code=${encodeURIComponent(inviteCode)}`, { signal: controller.signal })
+                    .then(res => res.json())
+                    .then(data => (data && data.found ? data : null))
+                    .catch(() => null)
+                    .finally(() => clearTimeout(timer));
+            }
+
+            singleGuest.classList.add('hidden');
+            document.getElementById('rsvp-loading').classList.remove('hidden');
+            syncChoiceButtons();
+            updateGreeting();
+            lookupInvite().then(renderInvite);
 
             function showRsvpStep(step) {
                 [stepRespond, stepThanks].forEach(s => s.classList.add('hidden'));
@@ -1203,6 +1421,10 @@
                 choiceActions.classList.remove('hidden');
                 notePanel.classList.add('hidden');
                 noteInput.value = '';
+                resetPartyChecks();
+                partyFieldset.disabled = false;
+                syncChoiceButtons();
+                checksBeforeDecline = null;
                 selectGiftTab('gcash');
 
                 rsvpReturnFocus = document.activeElement;
@@ -1222,9 +1444,13 @@
             }
 
             function showRsvpThanks(accepted) {
-                const who = guestName ? `, ${guestName}` : '';
+                const partyLabel = currentPartyLabel();
+                const who = partyLabel ? `, ${partyLabel}` : '';
                 document.getElementById('rsvp-thanks-eyebrow').textContent = accepted ? 'Joyfully Accepted' : 'Regrets Received';
                 document.getElementById('rsvp-thanks-title').textContent = `Thank You${who}${accepted ? '!' : ''}`;
+                const partyLine = document.getElementById('rsvp-thanks-party');
+                partyLine.textContent = 'Attending: ' + joinNames(responseRows(true).filter(r => r.coming).map(r => r.name));
+                partyLine.classList.toggle('hidden', !(isFamily && accepted));
                 document.getElementById('rsvp-thanks-message').textContent = accepted
                     ? "We're overjoyed that you'll be celebrating with us. See you on February 12, 2027 at North Stellar Hotel and Events Place, City of Batac, Ilocos Norte!"
                     : "We'll miss you dearly, and we're so grateful you let us know. You'll be in our hearts and prayers on our special day.";
@@ -1243,6 +1469,12 @@
                     ? 'Share a wish, a prayer, or a little marriage advice...'
                     : 'Share a short note with the couple, if you wish...';
                 document.getElementById('rsvp-note-confirm-btn').textContent = accepted ? 'Confirm Attendance' : 'Send Regrets';
+                // Lock the family list; declining marks everyone as "Can't Make It" (Back restores it)
+                if (isFamily && !accepted) {
+                    checksBeforeDecline = partyChecks().map(c => c.checked);
+                    partyChecks().forEach(c => { c.checked = false; });
+                }
+                partyFieldset.disabled = true;
                 choiceActions.classList.add('hidden');
                 notePanel.classList.remove('hidden', 'rsvp-step-in');
                 void notePanel.offsetWidth;
@@ -1254,23 +1486,38 @@
             document.getElementById('rsvp-decline-btn').addEventListener('click', () => showNotePanel(false));
 
             document.getElementById('rsvp-note-back-btn').addEventListener('click', () => {
+                if (checksBeforeDecline) {
+                    partyChecks().forEach((c, i) => { c.checked = checksBeforeDecline[i]; });
+                    checksBeforeDecline = null;
+                }
+                partyFieldset.disabled = false;
                 notePanel.classList.add('hidden');
                 choiceActions.classList.remove('hidden');
                 rsvpPanel.focus({ preventScroll: true });
             });
 
-            // Send name, answer and message to the sheet; the sheet adds the time
+            // Who the RSVP covers, with names as typed: every invited person (ticked = coming)
+            // plus any open slot that has a name in it
+            function responseRows(accepted) {
+                if (!isFamily) return [{ name: invitedNames()[0] || 'Honored Guest', coming: accepted }];
+                const rows = partyMembers
+                    .map(m => ({ name: cleanName(m.input.value) || m.original, coming: accepted && m.check.checked }))
+                    .filter(r => r.name);
+                return rows.length ? rows : [{ name: 'Honored Guest', coming: accepted }];
+            }
+
+            // One sheet row per person (name, Yes/No, shared message); the sheet adds the time
             function saveRsvp(accepted) {
                 if (!RSVP_ENDPOINT) return;
-                fetch(RSVP_ENDPOINT, {
-                    method: 'POST',
-                    mode: 'no-cors', // Apps Script can't answer cross-site, so this is fire-and-forget
-                    body: new URLSearchParams({
-                        name: guestName || 'Honored Guest',
-                        answer: accepted ? 'Yes' : 'No',
-                        message: noteInput.value.trim()
-                    })
-                }).catch(() => {});
+                const message = noteInput.value.trim();
+                responseRows(accepted).forEach(({ name, coming }) => {
+                    fetch(RSVP_ENDPOINT, {
+                        method: 'POST',
+                        mode: 'no-cors', // Apps Script can't answer cross-site, so this is fire-and-forget
+                        keepalive: true, // still sends if the guest closes the page right away
+                        body: new URLSearchParams({ name, answer: coming ? 'Yes' : 'No', message })
+                    }).catch(() => {});
+                });
             }
 
             document.getElementById('rsvp-note-confirm-btn').addEventListener('click', () => {
@@ -1298,8 +1545,8 @@
                     return;
                 }
                 if (e.key !== 'Tab') return;
-                const focusables = Array.from(rsvpPanel.querySelectorAll('button, textarea'))
-                    .filter(el => el.offsetParent !== null);
+                const focusables = Array.from(rsvpPanel.querySelectorAll('button, textarea, input[type="checkbox"], input[type="text"]:not([readonly])'))
+                    .filter(el => el.offsetParent !== null && !el.matches(':disabled'));
                 if (!focusables.length) return;
                 const first = focusables[0];
                 const last = focusables[focusables.length - 1];
