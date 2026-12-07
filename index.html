@@ -405,22 +405,20 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <!-- Left Column: Arched Frame Romantic Crest -->
+                <!-- Left Column: Arched Photo Frame (story-photo.jpeg is a portrait crop of photo.jpeg) -->
                 <div class="lg:col-span-5 flex justify-center reveal">
                     <div class="relative w-72 sm:w-80 h-96 sm:h-[26rem] arch-frame p-3 border-2 border-champagne/65 bg-white shadow-xl">
-                        <div class="w-full h-full arch-frame midnight-texture flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-                            <svg class="w-44 h-44 text-mist/85 mb-4" viewBox="0 0 200 200" fill="none">
-                                <path d="M35 135 C 20 85, 55 30, 100 30 C 145 30, 180 85, 165 135" stroke="#6E8CA8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                                <circle cx="86" cy="98" r="24" stroke="#C8B282" stroke-width="2.5"/>
-                                <circle cx="114" cy="98" r="24" stroke="#DFD0AC" stroke-width="2.5"/>
-                                <polygon points="114,66 108,73 114,76 120,73" fill="#FFFFFF"/>
-                                <path d="M52 72 C 38 64, 38 48, 55 46 C 62 56, 60 66, 52 72 Z" fill="#6E8CA8"/>
-                                <path d="M148 72 C 162 64, 162 48, 145 46 C 138 56, 140 66, 148 72 Z" fill="#6E8CA8"/>
-                                <path d="M100 26 C 92 14, 108 14, 100 26 Z" fill="#C8B282"/>
-                            </svg>
-                            <p class="font-script text-4xl text-champagne">Jeremiah &amp; Regine</p>
-                            <p class="text-[11px] uppercase tracking-[0.25em] text-mist mt-1">February 12, 2027</p>
-                            <p class="text-[10px] text-champagneLight/80 tracking-widest mt-3">#foreveRBewithJEME</p>
+                        <div class="relative w-full h-full arch-frame overflow-hidden bg-midnight">
+                            <img src="story-photo.jpeg" width="880" height="1165"
+                                 alt="Jeremiah and Regine Bernadette hand in hand in the surf on the beach"
+                                 class="w-full h-full object-cover object-center">
+                            <!-- Caption sits over the surf below the couple; the dark fade keeps it readable -->
+                            <div class="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-midnightDeep/95 via-midnightDeep/75 to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 px-3 pb-5 text-center [text-shadow:0_1px_8px_rgba(10,19,36,0.9)]">
+                                <p class="font-script text-3xl whitespace-nowrap text-champagneLight">Jeremiah &amp; Regine</p>
+                                <p class="text-[11px] uppercase tracking-[0.25em] text-ivory mt-1">February 12, 2027</p>
+                                <p class="text-[10px] text-champagneLight/90 tracking-widest mt-2">#foreveRBewithJEME</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -672,17 +670,28 @@
                 <div class="reveal rounded-3xl bg-midnightDeep/80 border border-dusty/45 p-8 sm:p-10 shadow-xl flex flex-col justify-between">
                     <div>
                         <p class="text-xs uppercase tracking-[0.28em] text-champagne font-semibold text-center">Dress Code</p>
-                        <h3 class="font-serif text-3xl text-center text-ivory mt-1">Formal Attire</h3>
+                        <h3 class="font-serif text-3xl text-center text-ivory mt-1">Formal &amp; Semi-Formal</h3>
                         <p class="text-sm text-mist text-center mt-3 leading-relaxed">
-                            Each group has its own colors. Tap or hover a swatch below to inspect shade styling tips:
+                            Each group has its own attire and colors. Tap or hover a swatch below to inspect shade styling tips:
                         </p>
 
-                        <!-- Interactive Color Swatches: one row per group -->
+                        <!-- Attire & Color Swatches: one card per group -->
                         <div class="my-7 text-center space-y-4" id="swatch-container">
-                            <!-- Ninongs & Ninangs: Beige, Champagne, Rose Gold only -->
+                            <!-- Ninongs & Ninangs: formal attire in Beige, Champagne, Rose Gold only -->
                             <div class="rounded-2xl bg-midnight/70 border border-champagne/60 px-3 py-5 sm:p-5">
                                 <p class="font-serif text-2xl text-ivory">Ninongs &amp; Ninangs</p>
-                                <p class="text-[11px] uppercase tracking-[0.2em] text-champagne mt-1 mb-4">Beige · Champagne · Rose Gold</p>
+                                <p class="inline-block mt-2 px-3 py-1 rounded-full border border-champagne/60 text-[10px] uppercase tracking-[0.22em] text-champagne font-semibold">Formal Attire</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+                                    <div class="rounded-xl bg-midnightDeep/60 border border-white/10 px-4 py-3">
+                                        <p class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">Gentlemen</p>
+                                        <p class="text-xs text-ivory/85 mt-1 leading-relaxed">Suit &amp; tie, or Barong Tagalog with dark trousers</p>
+                                    </div>
+                                    <div class="rounded-xl bg-midnightDeep/60 border border-white/10 px-4 py-3">
+                                        <p class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">Ladies</p>
+                                        <p class="text-xs text-ivory/85 mt-1 leading-relaxed">Long gown or formal Filipiniana</p>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-champagne mt-5 mb-4">Beige · Champagne · Rose Gold</p>
                                 <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                                     <button type="button"
                                             data-color-name="Beige (#EDE8D0)"
@@ -703,10 +712,22 @@
                                 </div>
                             </div>
 
-                            <!-- Guests: any shade of blue or grey -->
+                            <!-- Guests: semi-formal to formal attire in any shade of blue or grey -->
                             <div class="rounded-2xl bg-midnight/70 border border-dusty/40 px-3 py-5 sm:p-5">
                                 <p class="font-serif text-2xl text-ivory">Guests</p>
-                                <p class="text-[11px] uppercase tracking-[0.2em] text-mist mt-1 mb-4">Any shade of blue or grey</p>
+                                <p class="inline-block mt-2 px-3 py-1 rounded-full border border-mist/50 text-[10px] uppercase tracking-[0.22em] text-mist font-semibold">Semi-Formal to Formal</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+                                    <div class="rounded-xl bg-midnightDeep/60 border border-white/10 px-4 py-3">
+                                        <p class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">Gentlemen</p>
+                                        <p class="text-xs text-ivory/85 mt-1 leading-relaxed">Suit, Barong Tagalog, or long-sleeve polo with slacks</p>
+                                    </div>
+                                    <div class="rounded-xl bg-midnightDeep/60 border border-white/10 px-4 py-3">
+                                        <p class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">Ladies</p>
+                                        <p class="text-xs text-ivory/85 mt-1 leading-relaxed">Cocktail or midi dress, long gown, or Filipiniana</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs italic text-champagneLight mt-3">Kindly, no jeans or shorts.</p>
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-mist mt-5 mb-4">Any shade of blue or grey</p>
                                 <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                                     <button type="button"
                                             data-color-name="Midnight Blue (#101E36)"
@@ -749,10 +770,8 @@
                         </div>
                     </div>
 
-                    <div class="space-y-3 text-sm text-ivory/90 border-t border-dusty/25 pt-5">
-                        <p><strong class="text-champagne uppercase text-xs tracking-wider mr-2">Gentlemen:</strong> Suit &amp; tie, Barong Tagalog with dark trousers, or any formal attire</p>
-                        <p><strong class="text-champagne uppercase text-xs tracking-wider mr-2">Ladies:</strong> Long gown, midi dress, formal Filipiniana, or any formal attire</p>
-                        <p class="text-xs text-mist italic pt-1">* We politely reserve white and ivory exclusively for the bride.</p>
+                    <div class="border-t border-dusty/25 pt-5">
+                        <p class="text-xs text-mist italic text-center">We politely reserve white and ivory exclusively for the bride.</p>
                     </div>
                 </div>
 
@@ -769,6 +788,15 @@
                         <p class="text-sm sm:text-base text-mist text-center mt-4 leading-relaxed font-serif italic text-lg">
                             “Your presence at our wedding is the greatest gift we could ask for. However, should you wish to bless us with a gift as we start our new life together, a monetary contribution toward our future home would be deeply appreciated.”
                         </p>
+
+                        <!-- Gift QR: RCBC InstaPay (QR Ph), same code as in the RSVP thank-you -->
+                        <div class="mt-7 flex flex-col items-center text-center">
+                            <img src="gift-qr.jpeg" width="718" height="718" alt="InstaPay QR code for Jeremiah Corpuz (RCBC)"
+                                 class="w-52 h-52 sm:w-60 sm:h-60 p-2 rounded-2xl bg-white border border-champagne/50 shadow-lg">
+                            <p class="mt-4 text-xs uppercase tracking-widest text-ivory font-semibold">Jeremiah Corpuz</p>
+                            <p class="text-xs text-mist mt-1 tracking-wider">RCBC • InstaPay • **** 9940</p>
+                            <p class="text-[11px] text-mist/80 italic mt-1">Scan with GCash, Maya, or any InstaPay-enabled bank app</p>
+                        </div>
                     </div>
 
                     <!-- Reminders -->
@@ -843,10 +871,9 @@
                         Finding your invitation…
                     </div>
 
-                    <!-- Code missing from the guest list (or the lookup failed): they can still respond -->
-                    <p id="rsvp-lookup-note" class="hidden mb-4 px-4 py-3 rounded-xl bg-dusty/10 border border-dusty/30 text-xs text-midnight/80 leading-relaxed">
-                        We couldn't find your invitation, but you can still respond. Please type your name below.
-                    </p>
+                    <!-- No code, a code not on the guest list, or the lookup failed: no form, only this note
+                         (text set in JS; the RSVP sheet also refuses codes that aren't on the guest list) -->
+                    <p id="rsvp-lookup-note" class="hidden mb-2 px-4 py-3 rounded-xl bg-dusty/10 border border-dusty/30 text-sm text-midnight/80 leading-relaxed text-center"></p>
 
                     <!-- Single Guest: Name (pre-filled from the guest list, editable) -->
                     <div id="rsvp-single-guest">
@@ -919,34 +946,17 @@
                     <p class="mt-5 text-[11px] uppercase tracking-widest text-steel">With love,</p>
                     <p class="font-script text-3xl sm:text-4xl text-dusty mt-1">Jeremiah &amp; Regine Bernadette</p>
 
-                    <!-- Gift: GCash / InstaPay -->
+                    <!-- Gift: RCBC InstaPay QR (QR Ph, scannable by GCash, Maya and bank apps) -->
                     <div class="mt-7 pt-6 border-t border-dusty/25">
                         <p class="text-xs uppercase tracking-[0.28em] text-dusty font-semibold">Gift Guide</p>
                         <p id="rsvp-gift-note" class="font-serif italic text-lg text-midnight/85 mt-2 leading-snug"></p>
 
-                        <div class="mt-5 inline-flex p-1 rounded-full bg-white border border-dusty/30 shadow-sm" role="tablist" aria-label="Gift payment options">
-                            <button type="button" role="tab" data-gift-tab="gcash"
-                                    class="px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.2em] font-semibold transition-all cursor-pointer">GCash</button>
-                            <button type="button" role="tab" data-gift-tab="instapay"
-                                    class="px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.2em] font-semibold transition-all cursor-pointer">InstaPay</button>
-                        </div>
-
-                        <!-- PLACEHOLDER QR CODES: replace each .fake-qr div with <img src="..."> of the real QR -->
-                        <div data-gift-panel="gcash" class="mt-5">
-                            <div class="flex flex-col items-center">
-                                <div class="fake-qr w-44 h-44 p-3 rounded-2xl bg-white border border-dusty/30 shadow-sm" data-qr-seed="20270212" role="img" aria-label="GCash QR code"></div>
-                                <p class="mt-3 text-xs uppercase tracking-widest text-midnight font-semibold">Jeremiah Corpuz</p>
-                                <p class="text-xs text-steel mt-1 tracking-wider">GCash • 09XX XXX XXXX</p>
-                                <p class="text-[11px] text-steel/80 italic mt-1">Scan using your GCash app</p>
-                            </div>
-                        </div>
-                        <div data-gift-panel="instapay" class="hidden mt-5">
-                            <div class="flex flex-col items-center">
-                                <div class="fake-qr w-44 h-44 p-3 rounded-2xl bg-white border border-dusty/30 shadow-sm" data-qr-seed="1202" role="img" aria-label="InstaPay QR code"></div>
-                                <p class="mt-3 text-xs uppercase tracking-widest text-midnight font-semibold">Regine Bernadette Alibuyog</p>
-                                <p class="text-xs text-steel mt-1 tracking-wider">InstaPay • Acct. No. XXXX XXXX XXXX</p>
-                                <p class="text-[11px] text-steel/80 italic mt-1">Scan using any InstaPay-enabled bank or e-wallet</p>
-                            </div>
+                        <div class="mt-5 flex flex-col items-center">
+                            <img src="gift-qr.jpeg" width="718" height="718" alt="InstaPay QR code for Jeremiah Corpuz (RCBC)"
+                                 class="w-48 h-48 p-2 rounded-2xl bg-white border border-dusty/30 shadow-sm">
+                            <p class="mt-3 text-xs uppercase tracking-widest text-midnight font-semibold">Jeremiah Corpuz</p>
+                            <p class="text-xs text-steel mt-1 tracking-wider">RCBC • InstaPay • **** 9940</p>
+                            <p class="text-[11px] text-steel/80 italic mt-1">Scan with GCash, Maya, or any InstaPay-enabled bank app</p>
                         </div>
                     </div>
 
@@ -1211,10 +1221,10 @@
                Names are read from the guest-list sheet; each response is sent to the RSVP sheet.
                Both sheets are reached through their own Apps Script web apps.
                --------------------------------------------------------------- */
-            // RSVP sheet web app URL (ends in /exec). Leave empty to save nothing.
+            // RSVP sheet web app URL (ends in /exec), running apps-script/rsvp.gs. Leave empty to save nothing.
             const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwRD6bkZXgbrxGnTAkk5DJi5TfU-iFMwBYCPJzLVAhURJtWGTxCMAXrPB7q-RDqc-La/exec';
             // Guest-list sheet web app URL (ends in /exec), running apps-script/guest-list.gs.
-            // Leave empty and every guest gets a blank name field.
+            // Required: only invitation codes on the guest list can RSVP.
             const GUEST_LIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzc0W-p1oYbwoSiw_HL-uGClcwMs_54guemttwCK0WJa-vMcpc2ofA3O28mtVerLXWkUg/exec';
 
             const rsvpModal = document.getElementById('rsvp-modal');
@@ -1226,8 +1236,6 @@
             const notePanel = document.getElementById('rsvp-note-panel');
             const noteInput = document.getElementById('rsvp-note');
             let rsvpAccepted = true;
-            const giftTabs = rsvpModal.querySelectorAll('[data-gift-tab]');
-            const giftPanels = rsvpModal.querySelectorAll('[data-gift-panel]');
             let rsvpReturnFocus = null;
 
             // Each invitation link carries a short code: https://…/?code=k7x2
@@ -1241,6 +1249,7 @@
             const inviteCode = (linkParams.get('code') || '').trim().slice(0, 40);
             const cleanName = s => String(s).replace(/\s+/g, ' ').trim().slice(0, 80);
             let inviteReady = false;  // false while the code is being looked up
+            let inviteMissing = false; // no code, or the code isn't on the guest list: no RSVP form
             let isFamily = false;
             let guestName = '';       // single guest: the name from the guest list ('' if none)
             let partyMembers = [];    // group: { check, input, original, isSlot } per row
@@ -1286,7 +1295,7 @@
 
             function updateGreeting() {
                 const label = currentPartyLabel();
-                document.getElementById('rsvp-greeting').textContent = !inviteReady ? 'Welcome!'
+                document.getElementById('rsvp-greeting').textContent = !inviteReady || inviteMissing ? 'Welcome!'
                     : isFamily ? `Welcome, ${label || 'Honored Guests'}!`
                     : `Dear ${label || 'Honored Guest'},`;
             }
@@ -1342,6 +1351,7 @@
 
             // Build the form from the guest-list entry (null = no code, not found, or lookup failed)
             function renderInvite(invite) {
+                inviteMissing = !invite;
                 const names = [];
                 (invite && Array.isArray(invite.names) ? invite.names : []).map(cleanName).forEach(n => {
                     if (n && !names.some(p => p.toLowerCase() === n.toLowerCase())) names.push(n);
@@ -1364,10 +1374,15 @@
                     watchNameInput(singleNameInput, guestName);
                     document.getElementById('rsvp-single-hint').classList.toggle('hidden', !guestName);
                 }
-                document.getElementById('rsvp-lookup-note').classList.toggle('hidden', !(inviteCode && !invite));
+                const lookupNote = document.getElementById('rsvp-lookup-note');
+                lookupNote.textContent = !inviteCode
+                    ? "RSVPs are by invitation. Please open the personal link sent with your invitation to respond. If you can't find it, kindly reach out to us."
+                    : "We couldn't find your invitation. Please reopen the exact link sent with your invitation, or refresh this page. If it still doesn't work, kindly reach out to us.";
+                lookupNote.classList.toggle('hidden', !inviteMissing);
                 document.getElementById('rsvp-loading').classList.add('hidden');
-                singleGuest.classList.toggle('hidden', isFamily);
+                singleGuest.classList.toggle('hidden', isFamily || inviteMissing);
                 partyFieldset.classList.toggle('hidden', !isFamily);
+                choiceActions.classList.toggle('hidden', inviteMissing);
 
                 inviteReady = true;
                 resetPartyChecks();
@@ -1401,31 +1416,16 @@
                 rsvpScroll.scrollTop = 0;
             }
 
-            function selectGiftTab(key) {
-                giftTabs.forEach(tab => {
-                    const active = tab.dataset.giftTab === key;
-                    tab.setAttribute('aria-selected', String(active));
-                    tab.classList.toggle('bg-midnight', active);
-                    tab.classList.toggle('text-ivory', active);
-                    tab.classList.toggle('shadow', active);
-                    tab.classList.toggle('text-steel', !active);
-                    tab.classList.toggle('hover:text-midnight', !active);
-                });
-                giftPanels.forEach(panel => panel.classList.toggle('hidden', panel.dataset.giftPanel !== key));
-            }
-            giftTabs.forEach(tab => tab.addEventListener('click', () => selectGiftTab(tab.dataset.giftTab)));
-
             function openRsvpModal() {
                 if (rsvpModal.classList.contains('open')) return;
                 showRsvpStep(stepRespond);
-                choiceActions.classList.remove('hidden');
+                choiceActions.classList.toggle('hidden', inviteMissing);
                 notePanel.classList.add('hidden');
                 noteInput.value = '';
                 resetPartyChecks();
                 partyFieldset.disabled = false;
                 syncChoiceButtons();
                 checksBeforeDecline = null;
-                selectGiftTab('gcash');
 
                 rsvpReturnFocus = document.activeElement;
                 rsvpModal.classList.add('open');
@@ -1455,8 +1455,8 @@
                     ? "We're overjoyed that you'll be celebrating with us. See you on February 12, 2027 at North Stellar Hotel and Events Place, City of Batac, Ilocos Norte!"
                     : "We'll miss you dearly, and we're so grateful you let us know. You'll be in our hearts and prayers on our special day.";
                 document.getElementById('rsvp-gift-note').textContent = accepted
-                    ? 'Your presence is the greatest gift. Should you wish to bless us further, you may send your gift through GCash or InstaPay.'
-                    : "Though you can't be with us, should you wish to send your blessings, you may do so through GCash or InstaPay.";
+                    ? 'Your presence is the greatest gift. Should you wish to bless us further, you may send your gift through InstaPay using the QR code below.'
+                    : "Though you can't be with us, should you wish to send your blessings, you may do so through InstaPay using the QR code below.";
                 showRsvpStep(stepThanks);
                 rsvpPanel.focus({ preventScroll: true });
             }
@@ -1506,18 +1506,18 @@
                 return rows.length ? rows : [{ name: 'Honored Guest', coming: accepted }];
             }
 
-            // One sheet row per person (name, Yes/No, shared message); the sheet adds the time
+            // One request per RSVP carrying the invitation code and the whole party; apps-script/rsvp.gs
+            // checks the code against the guest list, then adds or updates that invitation's rows
+            // (code, name, Yes/No, shared message, time), one per person
             function saveRsvp(accepted) {
-                if (!RSVP_ENDPOINT) return;
-                const message = noteInput.value.trim();
-                responseRows(accepted).forEach(({ name, coming }) => {
-                    fetch(RSVP_ENDPOINT, {
-                        method: 'POST',
-                        mode: 'no-cors', // Apps Script can't answer cross-site, so this is fire-and-forget
-                        keepalive: true, // still sends if the guest closes the page right away
-                        body: new URLSearchParams({ name, answer: coming ? 'Yes' : 'No', message })
-                    }).catch(() => {});
-                });
+                if (!RSVP_ENDPOINT || inviteMissing) return;
+                const rows = responseRows(accepted).map(({ name, coming }) => ({ name, answer: coming ? 'Yes' : 'No' }));
+                fetch(RSVP_ENDPOINT, {
+                    method: 'POST',
+                    mode: 'no-cors', // fire-and-forget: the reply isn't read
+                    keepalive: true, // still sends if the guest closes the page right away
+                    body: new URLSearchParams({ code: inviteCode, rows: JSON.stringify(rows), message: noteInput.value.trim() })
+                }).catch(() => {});
             }
 
             document.getElementById('rsvp-note-confirm-btn').addEventListener('click', () => {
@@ -1559,45 +1559,6 @@
                     e.preventDefault();
                     first.focus();
                 }
-            });
-
-            // Placeholder QR codes (decorative only, not scannable)
-            function renderFakeQR(el, seed) {
-                const n = 25;
-                let s = seed >>> 0;
-                const rand = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
-                const finders = [[0, 0], [0, n - 7], [n - 7, 0]];
-                const isOn = (r, c) => {
-                    for (const [fr, fc] of finders) {
-                        if (r >= fr - 1 && r <= fr + 7 && c >= fc - 1 && c <= fc + 7) {
-                            const y = r - fr, x = c - fc;
-                            if (y < 0 || y > 6 || x < 0 || x > 6) return false;
-                            return y === 0 || y === 6 || x === 0 || x === 6 || (y >= 2 && y <= 4 && x >= 2 && x <= 4);
-                        }
-                    }
-                    if (Math.abs(r - 18) <= 2 && Math.abs(c - 18) <= 2) {
-                        return Math.max(Math.abs(r - 18), Math.abs(c - 18)) !== 1;
-                    }
-                    if (r === 6) return c % 2 === 0;
-                    if (c === 6) return r % 2 === 0;
-                    if (Math.abs(r - 12) <= 3 && Math.abs(c - 12) <= 3) return false; // room for the J&R badge
-                    return rand() < 0.5;
-                };
-                let d = '';
-                for (let r = 0; r < n; r++) {
-                    for (let c = 0; c < n; c++) {
-                        if (isOn(r, c)) d += `M${c} ${r}h1v1h-1z`;
-                    }
-                }
-                el.innerHTML = `
-                    <svg viewBox="0 0 ${n} ${n}" class="w-full h-full" shape-rendering="crispEdges" aria-hidden="true">
-                        <path fill="#101E36" d="${d}"/>
-                        <circle cx="12.5" cy="12.5" r="3.3" fill="#C8B282" stroke="#FFFFFF" stroke-width="0.6" shape-rendering="geometricPrecision"/>
-                        <text x="12.5" y="13.55" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="2.9" font-weight="700" fill="#101E36">J&amp;R</text>
-                    </svg>`;
-            }
-            rsvpModal.querySelectorAll('.fake-qr').forEach(el => {
-                if (!el.children.length) renderFakeQR(el, Number(el.dataset.qrSeed));
             });
 
             /* ---------------------------------------------------------------
