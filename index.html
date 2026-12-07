@@ -850,7 +850,7 @@
                         <p class="text-xs uppercase tracking-[0.3em] text-dusty font-semibold mb-2">Be Our Guest</p>
                         <h2 id="rsvp-modal-title" class="font-serif text-4xl sm:text-5xl text-midnight">RSVP</h2>
                         <p class="text-sm text-midnight/85 mt-3 font-medium">
-                            Kindly respond on or before <span class="whitespace-nowrap text-dusty font-semibold underline decoration-champagne underline-offset-4">December 31, 2026</span>
+                            Kindly respond on or before <span class="whitespace-nowrap text-dusty font-semibold underline decoration-champagne underline-offset-4">January 4, 2027</span>
                         </p>
                         <div class="flex items-center justify-center gap-3 mt-4">
                             <span class="h-px w-12 bg-champagne/70"></span>
@@ -1408,7 +1408,19 @@
             updateGreeting();
             lookupInvite().then(renderInvite);
 
+            // Glide the RSVP box down to its bottom, where the next button is (instant if the guest
+            // prefers reduced motion); a pending glide is cancelled whenever the step changes
+            let rsvpScrollTimer = null;
+            function scrollRsvpToBottom(delay) {
+                clearTimeout(rsvpScrollTimer);
+                rsvpScrollTimer = setTimeout(() => {
+                    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    rsvpScroll.scrollTo({ top: rsvpScroll.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+                }, delay || 0);
+            }
+
             function showRsvpStep(step) {
+                clearTimeout(rsvpScrollTimer);
                 [stepRespond, stepThanks].forEach(s => s.classList.add('hidden'));
                 step.classList.remove('hidden', 'rsvp-step-in');
                 void step.offsetWidth; // restart the fade-in animation
@@ -1459,6 +1471,7 @@
                     : "Though you can't be with us, should you wish to send your blessings, you may do so through InstaPay using the QR code below.";
                 showRsvpStep(stepThanks);
                 rsvpPanel.focus({ preventScroll: true });
+                scrollRsvpToBottom(800); // let the "Thank You" show first, then down to the QR and OK
             }
 
             // Both choices open the optional message box, worded for accept or decline
@@ -1480,6 +1493,7 @@
                 void notePanel.offsetWidth;
                 notePanel.classList.add('rsvp-step-in');
                 rsvpPanel.focus({ preventScroll: true });
+                scrollRsvpToBottom(); // bring the Confirm Attendance / Send Regrets button into view
             }
 
             document.getElementById('rsvp-accept-btn').addEventListener('click', () => showNotePanel(true));
